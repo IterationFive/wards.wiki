@@ -7,8 +7,8 @@ _wards.core.ward_
 # Methods
 
 ## \_\_init\_\_()
-_\_\_init\_\_(**self**, container, y_size, x_size, 
+\_\_init\_\_(**self**, container, y_size, x_size, 
 y_home=0, x_home=0, 
 y_minimum=None, x_minimum=None, 
 border=False, margin=0, span=1,
-style=None, borderstyle=None)_
+style=None, borderstyle=None)
