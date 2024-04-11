@@ -6,21 +6,9 @@ _wards.core.ward_
 
 # Methods
 
-## __init__()
-Constructor
-### container 
-### y_size, x_size 
-### y_home, x_home
-_keyword arguments_
-### y_minimum, x_minimum,
-_keyword arguments_ 
-### border=False
-_keyword argument_
-### margin
-_keyword argument_
-### span
-_keyword argument_
-### style
-_keyword argument_
-### borderstyle
-_keyword argument_
+## \_\_init\_\_()
+_\_\_init\_\_(**self**, container, y_size, x_size, 
+y_home=0, x_home=0, 
+y_minimum=None, x_minimum=None, 
+border=False, margin=0, span=1,
+style=None, borderstyle=None)_
