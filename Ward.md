@@ -113,17 +113,97 @@ The style named default will be used when no style is specified or when a style 
 Arguments:
 
 **name** - string - the name of the style.
-**options** -- see .make_style()
+
+**options** -- the style definition.  See .make_style()
 
 ## .default_local_style()
+
+Defines a style unless it has already been defined locally.  Primarily for defining styles in constructors.
+
+Arguments:
+
+**name** - string - the name of the style.
+
+**options** -- the style definition.  See .make_style()
+
 ## .style()
+
+Transforms a style definition into the curses numerical code.  
+
+Argument:
+
+**options** -- the style definition.
+
 ## .calculate_margins()
+
+Returns top, bottom, left, right indicating the size of each margin based on the provided configuration.
+
+Arguments:
+
+**border** - boolean, indicates the existence of a border
+
+**margin** - the margin configuration, as integer or touples.  
+
 ## .set_margins()
+
+Establishes the internal dimensions of the ward based on its configuration.
+
 ## .remove_offset()
+
+By default, coordinates are given referring to the area inside the margins.  This method adds
+the value of the top and left margins, respectively, and returns their absolute position within
+the ward.
+
+Arguments:
+
+**y,x** - The offset coordinates.
+
 ## .container_coords()
+
+Returns y and x coordinates for the container that correspond to the given internal coordinates.
+
+Arguments - 
+
+**y,x** - The internal coordinates
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.
+
 ## .window_coords()
+
+Returns y and x coordinates for the window or screen that correspond to the given internal coordinates.
+
+Arguments - 
+
+**y,x** - The internal coordinates
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.
+
 ## .point_in_bounds()
+
+Returns boolean indicating whether the given coordinates fall within the boundaries of the ward.  
+
+Arguments - 
+
+**y,x** - The internal coordinates
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.  If False, will determine if the given coordinates fall within the absolute boundaries, rather than the area within the border and margins.
+
 ## .length_in_bounds()
+
+Returns booleans or an integer for left, right indicating whether a string of a given length at a given position will fall within the allowable bounds of the ward,as follows:
+* True - the position and length are clear on this side
+* False - the position and length fall completely out of bounds
+* int - Part of the length will fit, but this many characters need to be removed from this side.
+Arguments - 
+
+**y,x** - The internal coordinates of the starting position
+
+**length** - The length of the string
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.  If False, will determine if the given length falls within the absolute boundaries, rather than the area within the border and margins.
+
+
+
 ## .glyph()
 ## .add_string()
 ## .insert_char()
