@@ -9,7 +9,7 @@ _wards.core.ward_
 # Methods
 
 ## Constructor
-\_\_init\_\_(**self**, container, y_size, x_size, y_home=0, x_home=0, y_minimum=None, x_minimum=None, border=False, margin=0, span=1, style=None, borderstyle=None)
+Arguments:
 
 **container** _(required)_ - the [[Container]] object the ward exists within.  
 
@@ -37,14 +37,84 @@ _wards.core.ward_
 **borderstyle** _(optional, default None)_ - the style used to draw the border.  If None, will use the default style of the Ward.
 
 ## .setup()
+
+This method is blank; it is run at the end of the constructor and exists to allow custom wards to setup the environment.
+
 ## .update()
+
+This method is blank; it is run as part of .show() and exists to allow child classes to populate the ward with 
+the information it is intended to contain.
+
 ## .nap()
+
+A wrapper for curses.napms().  Pauses processing for the specified number of milliseconds.
+
+Arguments:
+
+**ms** - the number of milliseconds to wait.
+
 ## .refresh()
+
+a wrapper for curses window refresh; causes all changes made since the last refresh to be written to the screen.
+
+
 ## .move_cursor()
+
+Moves the curses cursor to the specified place within the Ward.
+
+Arguments:
+
+**y,x** - the coordinates in question.
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins. 
+
 ## .get_attr()
+
+Returns the curses numerical value of of a curses character cell attribute.  Note that this is primarily for internal use, 
+as styles exist to simplify attribution.
+
+Argument:
+
+**name** - a string identifying the character cell attribute.  
+
 ## .find_style()
+
+Checks to see if a given style definition is available.  If the style does not exist in the local style dictionary, the same function will be run on the Container-- a process that will repeat until a definition is found or the screen object returns False.  Returns a style dictionary or False.
+
+Argument:
+
+**name** - The name of the style definition.
+
 ## .make_style()
+
+Converts style options into a style dictionary.  
+
+Argument:
+
+**options** - can be a string or a list of strings.  If a string, will be converted into a list, split by comma.  
+
+The first item in the list can be an existing style definition, in which case all additional items will be treated 
+as character cell attributes.
+
+If the first item in the list is a color, it will be the foreground color.  In this case, if the second option 
+is a color, it will be the background color.  Any additional options will be treated as character cell attributes.
+
+Any colors specified will be loaded into the curses color configuration automatically, if they have not already been
+loaded.
+
 ## .name_style()
+
+Provides a local name for a style definition.  Defining a name locally will prevent the definition from being loaded from
+a Container, but if this ward is a container, it will provide the definition to any wards it contains that do not have the
+definition defined themselves.  
+
+The style named default will be used when no style is specified or when a style is called for but not defined.
+
+Arguments:
+
+**name** - string - the name of the style.
+**options** -- see .make_style()
+
 ## .default_local_style()
 ## .style()
 ## .calculate_margins()
