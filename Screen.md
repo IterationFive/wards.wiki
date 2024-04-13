@@ -25,19 +25,19 @@ Arguments:
 
 **codex** _(optional, defaults to provided [[codex]])_ - A module containing configuration for keys, colors, glyphs, and attributes.
 
-# .cursor_on()
+## .cursor_on()
 
 Makes the cursor visible as the standard blinking _
 
-# .cursor_off()
+## .cursor_off()
 
 Makes the cursor invisible.
 
-# .cursor_block()
+## .cursor_block()
 
 Makes the cursor visible as a block.  
 
-# .cursor_set()
+## .cursor_set()
 
 Argument:
 
@@ -46,7 +46,7 @@ Argument:
 * 1 - blinking _
 * 2 - block
 
-# echo
+## .echo()
 
 Turns keyboard echo to the screen on or off.  (Keyboard echo is disabled by default.)
 
@@ -54,11 +54,11 @@ Argument:
 
 **state** __(optional, default True)_ - Whether echo should be enabled (True) or disabled (False)
 
-# noecho
+## .noecho()
 
 Disables keyboard echo.
 
-# hide
+## .hide()
 
 _overrides [[Ward.hide()|Ward#hide]]_
 
