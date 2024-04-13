@@ -1,5 +1,4 @@
-# Description
-The Ward class is the backbone class of the Wards toolkit.  It allows the user to designate a section of a [[Window]] or [[Screen]] and treat it as its own entity, with its own border, margins, [[styles]], and coordinates.
+The **Ward** class is the backbone class of the Wards toolkit.  It allows the user to designate a section of a [[Window]] or [[Screen]] and treat it as its own entity, with its own border, margins, [[styles]], and coordinates.
 
 Wards exist within [[Containers]], which may be used to manage their size and position automatically.
 
