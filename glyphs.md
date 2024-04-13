@@ -63,7 +63,7 @@ The following entries have been added to the [[codex]].
 * yen
 * divisor
 * <<
-* >>
+* \>\>
 * up?
 * cent
 * paragraph
