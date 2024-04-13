@@ -1,4 +1,8 @@
-**Glyphs** are special characters that do not appear on a conventional US Keyboard, but nonetheless exist among the characters that curses can output to the screen.  For obvious reasons, actually putting the symbols into this document is impractical.
+**Glyphs** are special characters that do not appear on a conventional US Keyboard, but nonetheless exist among the characters that curses can output to the screen.  Access to a variety of these characters is simplified via [[Ward.glyph()|Ward#glyph]], although the glyph library is actually loaded and accessed through the [[Screen]] object.
+
+The glyphs library (ward.codex.glyphs) is just the definition of a single dictionary, with the key being the name of the glyph, and the value being either the value of a curses property (such as 'ACS_PI') or an integer corresponding to the curses character value.
+
+For obvious reasons, actually putting the symbols into this document is impractical.
 
 # Defined Glyphs
 
