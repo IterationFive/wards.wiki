@@ -194,6 +194,7 @@ Returns booleans or an integer for left, right indicating whether a string of a 
 * True - the position and length are clear on this side
 * False - the position and length fall completely out of bounds
 * int - Part of the length will fit, but this many characters need to be removed from this side.
+
 Arguments - 
 
 **y,x** - The internal coordinates of the starting position
@@ -202,18 +203,162 @@ Arguments -
 
 **offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.  If False, will determine if the given length falls within the absolute boundaries, rather than the area within the border and margins.
 
-
-
 ## .glyph()
+
+Returns the curses numerical indicator of a special character that has been defined as a [[glyph]].
+
+Argument:
+
+**glyph** - a string identifying a defined glyph
+
 ## .add_string()
+
+The primary method used for displaying text within a Ward.  Will not display text outside the bounds of the Ward. 
+
+
+Arguments - 
+
+**y,x** - The internal coordinates of the starting position
+
+**string** - The length of the string
+
+**style** - _(optional, default None)_ a named style or style definition to apply to this text
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.  If False, 
+border and margin limitations will be ignored.  
+
+## .add_char()
+
+Arguments - 
+
+**y,x** - The internal coordinates of the starting position
+
+**char** - a single character or glyph name.
+
+**style** - _(optional, default None)_ a named style or style definition to apply to this character
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.  If False, 
+border and margin limitations will be ignored.  
+
+
 ## .insert_char()
+
+Inserts a single character at the given coordinates, and offsets all text from that point one character to the right.
+
+**WARNING:  THIS IS A PASSTHROUGH DIRECTLY TO curses.  "All text" EXPLICITLY INCLUDES BORDERS AND ANYTHING TO THE RIGHT OF THE WARD.  This is primarily for internal use, and now that I'm typing the documentation I'm not entirely sure I'm going to leave it in.**
+
+Arguments - 
+
+**y,x** - The internal coordinates of the starting position
+
+**char** - a single character or glyph name.
+
+**style** - _(optional, default None)_ a named style or style definition to apply to this character
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.  If False, 
+border and margin limitations will be ignored. 
+
+
 ## .hline()
+
+Draws a horizontal line of the given length at the given coordinates.  Will not extend outside the bounds of the Ward.
+
+Arguments - 
+
+**y,x** - The internal coordinates of the starting position
+
+**length** - The length (in characters) of the line.
+
+**char** - _(optional, default None)_ a single character or glyph name to be used to draw the line.  If None, the default character of a horizontal line will be used.  
+
+**style** - _(optional, default None)_ a named style or style definition to apply to the line
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.  If False, 
+border and margin limitations will be ignored. 
+
 ## .vline()
+
+Draws a vertical line of the given length at the given coordinates.  Will not extend outside the bounds of the Ward.
+
+Arguments - 
+
+**y,x** - The internal coordinates of the starting position
+
+**length** - The length (in characters) of the line.
+
+**char** - _(optional, default None)_ a single character or glyph name to be used to draw the line.  If None, the default character of a horizontal line will be used.  
+
+**style** - _(optional, default None)_ a named style or style definition to apply to the line
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.  If False, 
+border and margin limitations will be ignored. 
+
 ## .rectangle()
+
+Draws a rectangle. Will not draw any part of the rectangle that is outside the bounds of the Ward.
+
+Arguments - 
+
+**y,x** - The internal coordinates of the starting position
+
+**height** - The height (in characters) of the rectangle
+
+**width** - The width (in characters) of the rectangle
+
+**char** - a single character or glyph name.
+
+**style** - _(optional, default None)_ a named style or style definition to apply to this character
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.  If False, 
+border and margin limitations will be ignored. 
+
 ## .draw_border()
+
+Draws the border as defined by existing configuration.   
+
 ## .wipe()
+
+Replaces all content in a given rectangle with a single character (defaults to a blank space).
+
+Arguments - 
+
+**y,x** - The internal coordinates of the starting position
+
+**height** - The height (in characters) of the rectangle
+
+**width** - The width (in characters) of the rectangle
+
+**char** - _(optional, defaults to a blank space)_ - a single character or glyph name.
+
+**style** - _(optional, default None)_ a named style or style definition to apply to this character.  If None, the default style for the ward will be used.
+
+**offset** _(optional, default True)_ - specifies whether the coordinates have been offset to account for borders and margins.  If False, 
+border and margin limitations will be ignored. 
+
 ## .clear()
+
+Replaces the entire area of the ward with a blank space in the default style, then executes .draw_border().  
+
 ## .get_minimums()
+
+Returns y,x with the defined minimums.  This is a function that children will want to override with their own system of determining these values.
+
 ## .is_visible()
+
+Returns boolean indicating whether a Ward is both set to visible and contained within a visible Container.  
+
 ## .show()
+
+Sets the Ward to visible, then (unless the Ward is inside a Container that is not visible) runs .clear(), .adjust_contents(), and .update().  **This function must be run before any of the output functions will work.**
+
+Argument:
+
+**enable** _(optional, default False)_ - If set to False, this function will not run if the Ward is disabled.  If True, the Ward will be re-enabled.
+
 ## .hide()
+
+Sets the ward to invisible and erases the area it occupies, calling refresh when complete.
+
+Argument:
+
+**disable** _(optional, default=False)_ - If true, will disable the ward completely.
