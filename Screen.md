@@ -62,7 +62,98 @@ Disables keyboard echo.
 
 _overrides [[Ward.hide()|Ward#hide]]_
 
-Deactivates the curses screen.
+Deactivates the curses screen, returning to the shell/console environment.  (Note that this does not automatically exit the script.)
+
+## .rgb256_to_1k()
+
+Converts the standard 8-bit (0-255) RGB color values to the 0-1000 format used by curses.  Returns r,g,b
+
+Arguments:
+
+**r,g,b** - The RGB256 color values
+
+## .hex_to_rgb1k()
+
+Converts a hexadecimal color string to the 0-1000 RGB format used by curses. Returns r,g,b
+
+Argument:
+
+**hex_string** - The hexadecimal color, as a string, with or without the leading #
+
+## .set_rgb1k_color()
+
+Loads a color into the curses color configuration for use.  For internal use; the recommended way to add a new color is to define it.
+
+Arguments:
+
+**name** - the name the color will be called by
+**r,g,b** the RGB1000 color value
+
+## .define_rgb1k_color()
+
+Loads an RGB1000 color into the color dictionary, but does not load it into curses.  
+
+Arguments:
+
+**name** - the name the color will be called by
+**r,g,b** - RGB1000 color values
+
+
+
+## .define_rgb256_color()
+
+Loads an 8-bit RGB color into the color dictionary, but does not load it into curses.  
+
+Arguments:
+
+**name** - the name the color will be called by
+**r,g,b** - RGB256 color values
+
+
+
+## .define_rgb1k_color()
+
+Loads a hexadecimal color into the color dictionary, but does not load it into curses.  
+
+Arguments:
+
+**name** - the name the color will be called by
+**hex_string** - The hexadecimal color, as a string, with or without the leading #
+
+## .import_rgb1k_colors()
+
+Loads a set of RGB1000 colors into the dictionary of available colors.
+
+Attribute:
+
+**color_dict** - a dictionary with the color names as keys, and each RGB1000 color as a dictionary with keys 'r','g', and 'b'
+
+
+## .import_rgb256_colors()
+
+Loads a set of 8-bit RGB colors into the dictionary of available colors.
+
+Attribute:
+
+**color_dict** - a dictionary with the color names as keys, and each 8-bit RGB color as a dictionary with keys 'r','g', and 'b'
+
+
+## .import_hex_colors()
+
+
+Loads a set of hex colors into the dictionary of available colors.
+
+Attribute:
+
+**color_dict** - a dictionary with the color names as keys, and a hex string as the value.
+
+
+## .import_color_codex()
+## .import_attr_codex()
+## .import_glyph_codex()
+## .load_defined_color()
+## .color_pair()
+## .set_attr_alias()
 
 
 
