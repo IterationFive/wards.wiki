@@ -149,11 +149,49 @@ Attribute:
 
 
 ## .import_color_codex()
+
+Checks the supplied codex for dictionaries of colors, and if present, loads them into the library of available colors..  This is primarily for use in the constructor, and uses the codex supplied as a constructor argument (or the default codex), but can be run individually to import additional colors.  Note that any colors imported will override existing colors with the same name, and, additionally, attempting to redefine black, red, green, yellow, blue, magenta, cyan, or white can have unpredictable consequences when dealing with character cell attributes.
+
+Argument:  
+
+**codex** - see [[codex]].
+
 ## .import_attr_codex()
+
+Checks the supplied codex for a dictionary of friendly names for character cell attributes, and if present, loads them into the library of nicknames.  This is primarily for use in the constructor, and uses the codex supplied as a constructor argument (or the default codex), but can be run individually to import additional attributes.  Note that any nicknames imported will override any nicknames already in the library.
+
+Argument:  
+
+**codex** - see [[codex]].
+
 ## .import_glyph_codex()
+
+Checks the supplied codex for a dictionary of friendly names for special characters, and if present, loads them into the library of nicknames.  This is primarily for use in the constructor, and uses the codex supplied as a constructor argument (or the default codex), but can be run individually to import additional characters.  Note that any nicknames imported will override any nicknames already in the library.
+
+Argument:  
+
+**codex** - see [[codex]].
+
 ## .load_defined_color()
+
+Takes a color from the color library and loads it into the curses configuration.
+
+Argument:
+
+**name** - string, the name of the color
+
 ## .color_pair()
-## .set_attr_alias()
+
+Returns the curses ID of a color pair.  If a color pair has not be defined, it will define it.  If a color named has not been loaded, it will be loaded.  
+
+Arguments:
+
+**fg** - string; foreground (text) color
+
+**bg** _(optional, default None (black))_ - background color
+
+
+
 
 
 
