@@ -1,12 +1,37 @@
-The **Container** class is for [[Wards|Ward]] that manage the size and position of other Wards. 
+The **Container** class is for [[Wards|Ward]] that manage the size and/or position of other Wards, including (but not limited to) other Containers objects.  By default, any child of Ward or Container except for [[Screen]] and [[Window]] objects can be managed by a container.
 
 # Local Methods
 
 ## Constructor
 
+Arguments:
+
+**y_size, x_size** - int or None.  The dimensions of the Container, in characters.  
+ 
+**x_align**  _(optional, default CENTER)_ - CENTER, LEFT, or RIGHT. Sets how the contents of the Container are aligned horizontally.
+
+**y_align**  _(optional, default TOP)_ - TOP, MIDDLE, or BOTTOM. Sets how the contents of the Container are aligned vertically.
+
+**orientation**  _(optional, default VERTICAL)_ - VERTICAL or HORIZONTAL.  
+
+Sets whether the contents are arranged as column (VERTICAL) or row (HORIZONTAL).
+
+**spacing**  _(optional, default 0)_ - int, MAX, or AUTO.  The distance (in characters) between individual wards.  MAX will cause this to be set to the largest possible amount while still being kept to a uniform number.  AUTO does the same thing, except an additional space is placed at the beginning (top or left) and end (bottom or right).  
+
+**border**  _(optional, default False)_ - True, False, or border configuration. See [[Ward:\_\_init\_\_()|Ward#Constructor]]
+
+**margin**  _(optional, default False)_ - True, False, or margin configuration. See [[Ward:\_\_init\_\_()|Ward#Constructor]]  
 
 ## .manage_contents()
+
+Overrides [[Ward.manage_contents()|Ward#manage_contents]]
+
+This method is called during show().  It checks each Ward it manages for its sizing configuration, then calculates the size and position of each Ward, updates the Ward's configuration, and calls show() on each Ward.  
+
 ## .get_minimums()
+
+Returns y,x for the minimum size for this Container, based on both its own configuration and the size and configuration of its contents.
+
 
 # Methods Inherited From Ward
 [[.setup()|Ward#setup]]
