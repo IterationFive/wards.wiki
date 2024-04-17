@@ -1,1 +1,1 @@
-The **Container** class is for [[Wards]] that manage the size and position of other Wards. 
+The **Container** class is for [[Wards|Ward]] that manage the size and position of other Wards. 
