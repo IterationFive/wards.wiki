@@ -12,7 +12,7 @@ Contains `glyphs`, a dictionary of friendly nicknames for [[glyphs]].
 
 ## ward.codex.keynames
 
-Contains `KEYS` a dictionary of non-character key ids and friendly names for them, and `PADTRANSLATION`,a dictionary of numeric keypad key ids and their non-keypad equivalents, for use in [[Keymaster]] functionality.
+Contains `KEYS`, a dictionary of non-character key ids and friendly names for them, and `PADTRANSLATION`, a dictionary of numeric keypad key ids and their non-keypad equivalents, for use in [[Keymaster]] functionality.
 
 
 
