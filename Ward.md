@@ -41,8 +41,12 @@ This method is blank; it is run at the end of the constructor and exists to allo
 
 ## .update()
 
-This method is blank; it is run as part of .show() and exists to allow child classes to populate the ward with 
-the information it is intended to contain.
+This method is blank; it is run as part of .show() and exists to allow child classes to populate themselves with the 
+information they are supposed to contain.
+
+## .adjust_contents()
+
+This method is blank; it exists for the purpose of holding the place for the same function [[Container]].
 
 ## .nap()
 
