@@ -1,0 +1,1 @@
+The **Window** class encapsulates and manages a curses window.
