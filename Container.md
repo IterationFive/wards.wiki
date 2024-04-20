@@ -7,6 +7,8 @@ The **Container** class is for [[Wards|Ward]] that manage the size and/or positi
 Arguments:
 
 **y_size, x_size** - int or None.  The dimensions of the Container, in characters.  
+
+**y_home, x_home** _(optional, default 0,0)_ - the position within the Container where the upper left hand corner of the Ward is anchored.
  
 **x_align**  _(optional, default CENTER)_ - CENTER, LEFT, or RIGHT. Sets how the contents of the Container are aligned horizontally.
 
@@ -20,7 +22,7 @@ Sets whether the contents are arranged as column (VERTICAL) or row (HORIZONTAL).
 
 **border**  _(optional, default False)_ - True, False, or border configuration. See [[Ward:\_\_init\_\_()|Ward#Constructor]]
 
-**margin**  _(optional, default False)_ - True, False, or margin configuration. See [[Ward:\_\_init\_\_()|Ward#Constructor]]  
+**margin**  _(optional, default False)_ - 0 or margin configuration. See [[Ward:\_\_init\_\_()|Ward#Constructor]]  
 
 ## .manage_contents()
 
@@ -29,6 +31,8 @@ Overrides [[Ward.manage_contents()|Ward#manage_contents]]
 This method is called during show().  It checks each Ward it manages for its sizing configuration, then calculates the size and position of each Ward, updates the Ward's configuration, and calls show() on each Ward.  
 
 ## .get_minimums()
+
+Overrides [[Ward.get_minimums()|Ward#get_minimums]]
 
 Returns y,x for the minimum size for this Container, based on both its own configuration and the size and configuration of its contents.
 
