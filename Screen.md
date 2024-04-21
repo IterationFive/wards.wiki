@@ -190,12 +190,22 @@ Arguments:
 
 **bg** _(optional, default None (black))_ - background color
 
-# Methods Inherited from Container
+# Methods Inherited from Keymaster
+
+[[Ward.configure_window|Ward#configure_window]]
+[[Ward.reversed_keys|Ward#reversed_keys]]
+[[Ward.adjust_key|Ward#adjust_key]]
+[[Ward.get_key_by_ID|Ward#get_key_by_ID]]
+[[Ward.get_key_by_name|Ward#get_key_by_name]]
+
+# Methods Inhertied from Container
+
+[[.get_minimums()|Container#get_minimums]]
 [[.adjust_contents()|Container#adjust_contents]]
+
 # Methods Inherited From Ward
 [[.setup()|Ward#setup]]
 [[.update()|Ward#update]]
-[[.adjust_contents()|Container#adjust_contents]]
 [[.nap()|Ward#nap]]
 [[.refresh()|Ward#refresh]]
 [[.move_cursor()|Ward#move_cursor]]
@@ -221,11 +231,7 @@ Arguments:
 [[.draw_border()|Ward#draw_border]]
 [[.wipe()|Ward#wipe]]
 [[.clear()|Ward#clear]]
-[[.get_minimums()|Ward#get_minimums]]
 [[.is_visible()|Ward#is_visible]]
-[[.show()|Ward#show]]
-[[.hide()|Ward#hide]]
-
 
 
 
