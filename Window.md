@@ -18,6 +18,7 @@ Arguments:
 are NOT offset for borders and margins.  If you want to use coordinates that are offset, just feed them to screen.remove_offset().
             
 **border** _(Optional, default False)_ - See [[Ward.__init__()|Ward#constructor]]
+
 **margin** _(optional, default 0)_ - See [[Ward.__init__()|Ward#constructor]]
 
 **keys** _(optional, default None)_ - for use with [[Keymaster]].  If None, will use the one from Screen.
