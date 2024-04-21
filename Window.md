@@ -10,7 +10,7 @@ wards.core.window
 
 Arguments:
 
-**screen** - A [[Screen]] objecty_size: int or None
+**screen** - A [[Screen]] object
         
 **y_size, x_size** _(optional, default None)_ - int or None.  The dimensions of the Window.  If both are None, then the window will be size to fit the screen.
         
