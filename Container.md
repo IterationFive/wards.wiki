@@ -24,9 +24,9 @@ Sets whether the contents are arranged as column (VERTICAL) or row (HORIZONTAL).
 
 **margin**  _(optional, default False)_ - 0 or margin configuration. See [[Ward:\_\_init\_\_()|Ward#Constructor]]  
 
-## .manage_contents()
+## .adjust_contents()
 
-Overrides [[Ward.manage_contents()|Ward#manage_contents]]
+Overrides [[Ward.adjust_contents()|Ward#adjust_contents]]
 
 This method is called during show().  It checks each Ward it manages for its sizing configuration, then calculates the size and position of each Ward, updates the Ward's configuration, and calls show() on each Ward.  
 
@@ -40,7 +40,6 @@ Returns y,x for the minimum size for this Container, based on both its own confi
 # Methods Inherited From Ward
 [[.setup()|Ward#setup]]
 [[.update()|Ward#update]]
-[[.adjust_contents()|Container#adjust_contents]]
 [[.nap()|Ward#nap]]
 [[.refresh()|Ward#refresh]]
 [[.move_cursor()|Ward#move_cursor]]
@@ -66,7 +65,6 @@ Returns y,x for the minimum size for this Container, based on both its own confi
 [[.draw_border()|Ward#draw_border]]
 [[.wipe()|Ward#wipe]]
 [[.clear()|Ward#clear]]
-[[.get_minimums()|Ward#get_minimums]]
 [[.is_visible()|Ward#is_visible]]
 [[.show()|Ward#show]]
 [[.hide()|Ward#hide]]
