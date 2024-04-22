@@ -198,10 +198,13 @@ Arguments:
 [[Ward.get_key_by_ID|Ward#get_key_by_ID]]
 [[Ward.get_key_by_name|Ward#get_key_by_name]]
 
-# Methods Inhertied from Container
+# Methods Inherited from Container
 
 [[.get_minimums()|Container#get_minimums]]
 [[.adjust_contents()|Container#adjust_contents]]
+
+
+(Note:  .get_minimums() is a vestigial function.  As a Screen is not within a container, this function will not be called automatically, and there does not seem to be any reason to run it manually.)
 
 # Methods Inherited From Ward
 [[.setup()|Ward#setup]]
