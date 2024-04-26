@@ -1,3 +1,5 @@
+*For reasons unrelated to the code itself, this class is probably going to be removed, or at the very least completely rewritten, in favor of a single, universal keymonitor that runs at all times.*
+
 The *Keymaster* class is used to process keyboard input.  It is used as a secondary parent for the [[Window]] and [[Screen]] classes, although it is capable of standing by itself without any of the code in the rest of the toolkit, barring the [[codex]] which provides friendly names for non-character keys and a dictionary to translate keys from the numeric keypad to their non-keypad equivalents.
 
 _Important:  This class interacts directly with the curses window or screen object, and not the `Window` and `Screen` objects that are part of this toolkit.  Both `Window` and `Screen` hold the curses object as the `cursewin` property._
